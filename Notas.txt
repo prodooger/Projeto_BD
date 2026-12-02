@@ -1,2 +1,11 @@
+Criação e ativação do ambiente virtual:
+--> python -m venv venv
+--> .\venv\Scripts\Activate.ps1
+
 Comando de instalação das bibliotecas necessárias (usando um ambiente virtual):
-python -m pip install -r requirements.txt
+--> python -m pip install -r requirements.txt
+
+~~~
+Caso alguma biblioteca for instalada, executar o comando:
+--> pip freeze > requirements.txt
+O comando salva todas as bibliotecas.

@@ -5,11 +5,17 @@
   --tree_border: #1e3a2a;
   --gold: #d4af37;
   --morning_glow: #e8b4a8;
-  --paper: #e6d5c3;
+  --paper: #fdead5;
   --paper_light: #f5ede5;
   --text_light: #f5f1ed;
   --ink: #1a1a1a;
-  --glass_dark: rgba(255, 255, 255, 0.75);
+  --glass_dark: rgba(255, 255, 255, 0.88);
+
+  --roblox-red: #e2231a;
+  --roblox-red-dark: #b91c1c;
+  --studio-blue: #00a2ff;
+  --studio-blue-dark: #0866b2;
+  --button-text: #ffffff;
 }
 
 * {
@@ -25,14 +31,14 @@ body {
   background-attachment: fixed;
   background-size: cover;
   font-family: Verdana, Geneva, Tahoma, sans-serif;
-  max-width: 72vw;
+  color: var(--ink);
 }
 
 .page {
   display: flex;
   flex-direction: column;
   width: min(100%, 1200px);
-  min-height: calc(100vh - 48px);
+  min-height: calc(100vh - 40px);
   margin: 0 auto;
 }
 
@@ -55,73 +61,85 @@ body {
   justify-content: center;
   min-height: 48px;
   padding: 12px 22px;
-  padding-right: 100px;
-  border: 2px solid rgba(26, 26, 26, 0.7);
-  background: linear-gradient(
-    135deg,
-    var(--paper),
-    var(--morning_glow),
-    var(--paper)
-  );
-  color: var(--ink);
-  font-size: 0.95rem;
+  border: 2px solid var(--roblox-red-dark);
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--roblox-red), var(--roblox-red-dark));
+  color: var(--button-text);
+  font-size: 1rem;
   font-weight: bold;
+  text-align: center;
   text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 4px 0 rgba(80, 15, 15, 0.35);
   transition:
     background 0.25s ease,
     border-color 0.25s ease,
     border-radius 0.25s ease,
-    color 0.25s ease,
+    box-shadow 0.25s ease,
     transform 0.25s ease;
 }
 
 .button:hover,
 .button:focus-visible {
-  border-color: var(--gold);
+  border-color: var(--studio-blue-dark);
   border-radius: 12px;
   background: linear-gradient(
     135deg,
-    var(--night_bright),
-    var(--night_dark),
-    var(--tree_dark)
+    var(--studio-blue),
+    var(--studio-blue-dark)
   );
-  color: var(--text_light);
+  color: var(--button-text);
+  box-shadow: 0 5px 0 rgba(0, 55, 105, 0.35);
   transform: translateY(-2px);
 }
 
+.button:active {
+  box-shadow: 0 1px 0 rgba(0, 55, 105, 0.35);
+  transform: translateY(2px);
+}
+
 .button:focus-visible {
+  outline: 3px solid var(--studio-blue);
+  outline-offset: 4px;
+}
+
+.form-control:focus-visible,
+.form-select:focus-visible {
   outline: 3px solid var(--gold);
   outline-offset: 3px;
 }
 
-.paper_sheet {
+/* Painel de conteúdo */
+.paper_sheet,
+.paper-sheet {
   position: relative;
   isolation: isolate;
   display: flex;
   flex: 1;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  width: 90vw;
+  width: 100%;
   min-height: 420px;
   margin: 0 auto;
+  padding: clamp(24px, 5vw, 56px);
   overflow: hidden;
-    box-shadow:
-        8px 8px 3px rgb(0, 155, 255),
-        -8px -8px 3px rgb(255, 55, 0);
+  border-radius: 8px;
+  box-shadow:
+    8px 8px 3px rgb(0, 155, 255),
+    -8px -8px 3px rgb(255, 55, 0);
 }
 
-.paper_sheet::before {
+.paper_sheet::before,
+.paper-sheet::before {
   position: absolute;
   z-index: -1;
   inset: 0;
   background-color: var(--glass_dark);
-  background-position: center;
-  background-size: cover;
   content: "";
 }
 
-.paper_sheet::after {
+.paper_sheet::after,
+.paper-sheet::after {
   position: absolute;
   z-index: -1;
   inset: 0;
@@ -129,17 +147,127 @@ body {
 }
 
 h1 {
-  max-width: 90vw;
-  margin: 0;
+  max-width: 100%;
+  margin: 0 0 24px;
   padding-bottom: 16px;
   border-bottom: 1px solid var(--tree_border);
-  color: var(--text-light);
+  color: var(--night_dark);
   font-size: clamp(2rem, 5vw, 3.5rem);
   font-weight: normal;
   letter-spacing: 1px;
   line-height: 1.2;
   text-align: center;
-  text-shadow: 2px 2px 0 rgba(26, 26, 26, 0.65);
+}
+
+/* Formulários */
+.form {
+  width: min(100%, 760px);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.form-label {
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+.form-control,
+.form-select {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 13px;
+  border: 1px solid #655b52;
+  border-radius: 5px;
+  background-color: var(--paper_light);
+  color: var(--ink);
+  font: inherit;
+}
+
+.form-control::placeholder {
+  color: #5a514b;
+  opacity: 1;
+}
+
+textarea.form-control {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.form-help {
+  color: #403832;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* Lista de registros e tabela */
+.data-list {
+  width: 100%;
+  margin-top: 50px;
+}
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #655b52;
+  border-radius: 6px;
+  background-color: rgba(245, 237, 229, 0.96);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--ink);
+  text-align: left;
+}
+
+.data-table th,
+.data-table td {
+  padding: 13px 15px;
+  border-bottom: 1px solid #b8aa9e;
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+.data-table th {
+  background-color: var(--tree_dark);
+  color: var(--text_light);
+  font-weight: bold;
+}
+
+.data-table tbody tr:nth-child(even) {
+  background-color: rgba(230, 213, 195, 0.55);
+}
+
+.data-table tbody tr:hover {
+  background-color: rgba(212, 175, 55, 0.2);
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.empty-state {
+  width: 100%;
+  padding: 24px;
+  border: 1px dashed #655b52;
+  border-radius: 6px;
+  background-color: rgba(245, 237, 229, 0.96);
+  color: var(--ink);
+  line-height: 1.6;
+  text-align: center;
 }
 
 .image-area {
@@ -160,13 +288,11 @@ h1 {
 
 .footer {
   padding: 18px 8px 4px;
-  padding-left: 500px;
-  color: var(--ink);
-  text-shadow: 0px 0px 4px rgba(255, 255, 255, 1);
+  color: var(--paper_light);
+  text-shadow: 1px 1px 1px var(--night_dark);
   font-size: 1rem;
-  text-align: center;
-  font-family:Verdana, Geneva, Tahoma, sans-serif;
   font-weight: bold;
+  text-align: center;
 }
 
 @media (max-width: 600px) {
@@ -183,11 +309,27 @@ h1 {
   }
 
   .button {
+    min-height: 44px;
     padding: 10px 16px;
     font-size: 0.9rem;
   }
 
+  .paper_sheet,
   .paper-sheet {
     min-height: 360px;
+    padding: 24px 16px;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 10px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .form-actions .button {
+    width: 100%;
   }
 }

@@ -1,5 +1,40 @@
 {% extends "base.html" %}
 
 {% block content %}
-    Hello World
+  <h1>Registros cadastrados</h1>
+
+  <nav class="form-actions" aria-label="Ações">
+    <a class="button" href="/cadastro">Cadastrar-se</a>
+  </nav>
+
+  {% if cadastros %}
+    {% set campos = cadastros[0].keys() %}
+
+    <section class="data-list" aria-label="Lista de registros">
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              {% for campo in campos %}
+                <th scope="col">{{ campo|replace('_', ' ')|title }}</th>
+              {% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for registro in cadastros %}
+              <tr>
+                {% for campo in campos %}
+                  <td>
+                    {{ registro[campo] if registro[campo] is not none else "—" }}
+                  </td>
+                {% endfor %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  {% else %}
+    <p class="empty-state">Ainda não há registros cadastrados.</p>
+  {% endif %}
 {% endblock %}
